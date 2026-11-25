@@ -1,6 +1,11 @@
 en:
   blacklight:
     application_name: 'UC Berkeley GeoData'
+    search:
+      facets:
+        filtered: '(filtered)'
+        selected:
+          status: '(selected)'
   links:
     login: 'Login'
     logout: 'Logout'
