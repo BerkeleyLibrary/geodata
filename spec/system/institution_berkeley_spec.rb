@@ -36,7 +36,7 @@ RSpec.describe 'View Institution Catalog' do
     expect(find_button('Year', exact: true)['aria-describedby']).to be_nil
 
     {
-      '.blacklight-dct_subject_sm' => ['Subject', 'Transportation'],
+      '.blacklight-dct_subject_sm' => %w[Subject Transportation],
       '.blacklight-schema_provider_s' => ['Provider', 'University of California Berkeley']
     }.each do |facet, (label, value)|
       within(facet) do
