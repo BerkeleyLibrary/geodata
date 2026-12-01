@@ -1,4 +1,5 @@
 <div class="card facet-limit blacklight-<%= @facet_field.key %> <%= 'facet-limit-active' if @facet_field.active? %>">
+  <% filtered_status_id = "#{html_id}-filtered-status" %>
   <h3 class="card-header p-0 facet-field-heading" id="<%= header_html_id %>">
     <button
       type="button"
@@ -9,12 +10,15 @@
       data-bs-target="#<%= html_id %>"
       aria-expanded="<%= @facet_field.collapsed? ? 'false' : 'true' %>"
       aria-controls="<%= html_id %>"
+      <% if @facet_field.active? %>
+        aria-describedby="<%= filtered_status_id %>"
+      <% end %>
     >
       <%= label %>
-      <% if @facet_field.active? %>
-        <span class="visually-hidden"><%= t('blacklight.search.facets.filtered')  %></span>
-      <% end %>
     </button>
+    <% if @facet_field.active? %>
+      <span id="<%= filtered_status_id %>" class="visually-hidden"><%= t('blacklight.search.facets.filtered') %></span>
+    <% end %>
   </h3>
   <div id="<%= html_id %>" role="region" aria-labelledby="<%= header_html_id %>" class="panel-collapse facet-content collapse <%= "show" unless @facet_field.collapsed? %>">
     <div class="card-body">

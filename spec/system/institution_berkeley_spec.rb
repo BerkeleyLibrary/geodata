@@ -33,15 +33,17 @@ RSpec.describe 'View Institution Catalog' do
   it 'identifies filtered facets and selected values accessibly' do
     visit '/?f%5Bdct_subject_sm%5D%5B%5D=Transportation&f%5Bschema_provider_s%5D%5B%5D=University+of+California+Berkeley'
 
-    expect(page).to have_button('Subject (filtered)')
-    expect(page).to have_button('Provider (filtered)')
-    expect(page).to have_button('Year', exact: true)
+    expect(find_button('Year', exact: true)['aria-describedby']).to be_nil
 
     {
-      '.blacklight-dct_subject_sm' => 'Transportation',
-      '.blacklight-schema_provider_s' => 'University of California Berkeley'
-    }.each do |facet, value|
+      '.blacklight-dct_subject_sm' => ['Subject', 'Transportation'],
+      '.blacklight-schema_provider_s' => ['Provider', 'University of California Berkeley']
+    }.each do |facet, (label, value)|
       within(facet) do
+        status_id = find_button(label, exact: true)['aria-describedby']
+        expect(status_id).to be_present
+        expect(page).to have_css("##{status_id}.visually-hidden", text: '(filtered)', visible: :all)
+
         selected = find('li', text: value)
         expect(selected).to have_css('.facet-label > span.selected', text: value)
         expect(selected).to have_css('.facet-count .visually-hidden', text: '(selected)', visible: :all)
@@ -50,7 +52,11 @@ RSpec.describe 'View Institution Catalog' do
 
     find('.blacklight-dct_subject_sm a.remove').click
     expect(page).to have_button('Subject', exact: true)
-    expect(page).to have_button('Provider (filtered)')
+    within('.blacklight-schema_provider_s') do
+      status_id = find_button('Provider', exact: true)['aria-describedby']
+      expect(status_id).to be_present
+      expect(page).to have_css("##{status_id}.visually-hidden", text: '(filtered)', visible: :all)
+    end
   end
 
   it 'announces selected facet values alongside their counts' do
