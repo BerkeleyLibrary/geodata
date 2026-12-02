@@ -74,6 +74,18 @@ ul.facet-values {
     span.selected {
         color: #208836 !important;
     }
+
+    .facet-label > span.selected {
+        font-weight: bold;
+    }
+
+    a.facet-select {
+        text-decoration: underline;
+    }
+}
+
+.leaflet-container .leaflet-control-attribution a {
+    text-decoration: underline;
 }
 
 .nav-pills .nav-link.active,
