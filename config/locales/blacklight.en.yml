@@ -2,6 +2,8 @@ en:
   blacklight:
     application_name: 'UC Berkeley GeoData'
     search:
+      per_page:
+        select_label: 'Select number of records to display in a page'
       facets:
         filtered: '(filtered)'
         selected:
