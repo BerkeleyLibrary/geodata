@@ -46,7 +46,8 @@ RSpec.describe 'View Institution Catalog' do
 
         selected = find('li', text: value)
         expect(selected).to have_css('.facet-label > span.selected', text: value)
-        expect(selected).to have_css('.facet-count .visually-hidden', text: '(selected)', visible: :all)
+        expect(selected).to have_css('.facet-label > span.selected + span.visually-hidden', text: '(selected)', visible: :all)
+        expect(selected).not_to have_css('.facet-count .visually-hidden', visible: :all)
       end
     end
 
@@ -59,25 +60,37 @@ RSpec.describe 'View Institution Catalog' do
     end
   end
 
-  it 'announces selected facet values alongside their counts' do
+  it 'announces selected facet values immediately after their labels' do
     visit '/?f%5Bdct_subject_sm%5D%5B%5D=Topography&f%5Bdct_subject_sm%5D%5B%5D=Altitude'
 
     within('.blacklight-dct_subject_sm') do
       %w[Topography Altitude].each do |value|
         row = find('li', text: value)
         expect(row).to have_css('.facet-count', text: '2')
-        expect(row).to have_css('.facet-count .visually-hidden', text: '(selected)', visible: :all)
+        expect(row).to have_css('.facet-label > span.selected + span.visually-hidden', text: '(selected)', visible: :all)
+        expect(row).not_to have_css('.facet-count .visually-hidden', visible: :all)
       end
 
       unselected = find('li', text: 'Hypsography')
-      expect(unselected).not_to have_css('.facet-count .visually-hidden', visible: :all)
+      expect(unselected).not_to have_css('.facet-label > span.visually-hidden', visible: :all)
 
       find('li', text: 'Altitude').find('a.remove').click
     end
 
     within('.blacklight-dct_subject_sm') do
-      expect(find('li', text: 'Altitude').find('.facet-count')).not_to have_css('.visually-hidden', visible: :all)
-      expect(find('li', text: 'Topography').find('.facet-count')).to have_css('.visually-hidden', text: '(selected)', visible: :all)
+      expect(find('li', text: 'Altitude')).not_to have_css('.facet-label > span.visually-hidden', visible: :all)
+      expect(find('li', text: 'Topography')).to have_css('.facet-label > span.selected + span.visually-hidden', text: '(selected)', visible: :all)
+    end
+  end
+
+  it 'places the selected status after Topography and before its count' do
+    visit '/catalog?f%5Bdct_subject_sm%5D%5B%5D=Topography'
+
+    within('.blacklight-dct_subject_sm') do
+      row = find('li', text: 'Topography')
+      expect(row).to have_css('.facet-label > span.selected + span.visually-hidden', text: '(selected)', visible: :all)
+      expect(row).to have_css('.facet-count', text: '3')
+      expect(row).not_to have_css('.facet-count .visually-hidden', visible: :all)
     end
   end
 end
