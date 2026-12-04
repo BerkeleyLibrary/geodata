@@ -1,0 +1,14 @@
+<%= content_tag :div, id: @id, class: @classes.join(' ') do %>
+  <%= button_tag class: %w[btn btn-outline-secondary dropdown-toggle],
+                 aria: { expanded: false, label: "#{t('blacklight.search.per_page.select_label')} #{strip_tags(button_label)}" },
+                 data: { toggle: 'dropdown', 'bs-toggle': 'dropdown' } do %>
+    <span id="per-page-value"><%= button_label %></span>
+    <span class="caret"></span>
+  <% end %>
+
+  <div class="dropdown-menu">
+    <% options.each do |option| %>
+      <%= option %>
+    <% end %>
+  </div>
+<% end %>
