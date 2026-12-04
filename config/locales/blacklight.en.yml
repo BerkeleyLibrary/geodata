@@ -3,7 +3,8 @@ en:
     application_name: 'UC Berkeley GeoData'
     search:
       per_page:
-        select_label: 'Select number of records to display in a page'
+        button_label_html: '%{count}<span class="d-none d-sm-inline" aria-hidden="true"> per page</span>'
+        select_label: 'Select records per page, currently '
       facets:
         filtered: '(filtered)'
         selected:
