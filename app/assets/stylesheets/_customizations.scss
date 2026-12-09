@@ -177,9 +177,9 @@ ul.facet-values {
 }
 
 .index-split .index_title {
-    margin: 0 0 10px;
-    font-family: Arial, sans-serif;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 1.2;
+    margin: 0 0 8px;
+    font-family: $headings-font-family;
+    font-style: $headings-font-style;
+    font-weight: $headings-font-weight;
+    line-height: $headings-line-height;
 }
