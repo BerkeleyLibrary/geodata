@@ -75,7 +75,7 @@ ul.facet-values {
         color: #208836 !important;
     }
 
-    .facet-label > span.selected {
+    .facet-label>span.selected {
         font-weight: bold;
     }
 
@@ -174,4 +174,12 @@ ul.facet-values {
 
 .footer-img {
     padding: 2px 0 2px 20px;
+}
+
+.index-split .index_title {
+    margin: 0 0 10px;
+    font-family: Arial, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.2;
 }
