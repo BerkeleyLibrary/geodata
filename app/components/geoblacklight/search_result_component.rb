@@ -3,8 +3,8 @@
 module Geoblacklight
   class SearchResultComponent < Blacklight::DocumentComponent
     # Use <li> instead of <article>
-    def initialize(**options)
-      super(**options)
+    def initialize(**)
+      super
       @component = :li
     end
 
