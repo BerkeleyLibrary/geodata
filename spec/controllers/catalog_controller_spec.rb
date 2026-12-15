@@ -41,6 +41,7 @@ RSpec.describe CatalogController do
     end
 
     before do
+      request.env['devise.mapping'] = Devise.mappings[:user]
       controller.params = ActionController::Parameters.new(q: 'maps')
       allow(controller).to receive(:start_new_search_session?).and_return(true)
     end
