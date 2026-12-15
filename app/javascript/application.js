@@ -8,23 +8,33 @@ import Geoblacklight from "geoblacklight";
 import { application } from "controllers/application"
 import LeafletViewerController from "geoblacklight/controllers/leaflet_viewer_controller";
 
-// Convert documents-container div to ul in search result page
+// Convert documents-container div to ul for semantic HTML
 function convertContainerToList() {
   const container = document.getElementById('documents-container');
-  if (!container || container.tagName !== 'DIV') return;
+
+  if (!container || container.tagName.toUpperCase() === 'UL') return;
+  if (container.tagName.toUpperCase() !== 'DIV') return;
 
   const ul = document.createElement('ul');
+  ul.id = 'documents-container';
 
-  for (const attr of container.attributes) {
-    ul.setAttribute(attr.name, attr.value);
+  if (container.className && container.className.trim()) {
+    ul.className = container.className;
   }
+
   ul.setAttribute('aria-label', 'Search Results');
+
+  Array.from(container.attributes).forEach(attr => {
+    if (!['id', 'class'].includes(attr.name)) {
+      ul.setAttribute(attr.name, attr.value);
+    }
+  });
 
   while (container.firstChild) {
     ul.appendChild(container.firstChild);
   }
 
-  container.replaceWith(ul);
+  container.parentNode.replaceChild(ul, container);
 }
 
 document.addEventListener('turbo:load', convertContainerToList);
