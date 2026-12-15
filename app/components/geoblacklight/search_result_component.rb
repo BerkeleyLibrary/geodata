@@ -2,6 +2,12 @@
 
 module Geoblacklight
   class SearchResultComponent < Blacklight::DocumentComponent
+    # Use <li> instead of <article>
+    def initialize(**)
+      super
+      @component = :li
+    end
+
     def index_fields_display
       fields_values = []
       @presenter.configuration.index_fields.each_value do |field_config|
