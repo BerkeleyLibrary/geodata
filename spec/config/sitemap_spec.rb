@@ -5,7 +5,7 @@ require 'sitemap_generator'
 require 'rsolr'
 require 'tmpdir'
 require 'zlib'
-require 'rexml/document'
+require 'nokogiri'
 
 RSpec.describe 'Catalog sitemap' do
   let(:base_url) { 'https://geodata.example.org' }
@@ -42,11 +42,11 @@ RSpec.describe 'Catalog sitemap' do
   def catalog_entries
     load File.expand_path('../../config/sitemap.rb', __dir__)
     xml = Zlib::GzipReader.open(File.join(@sitemap_directory, 'sitemap.xml.gz'), &:read)
-    REXML::Document.new(xml).root.elements.to_a('url').select { |entry| entry.elements['loc'].text.include?('/catalog/') }
+    Nokogiri::XML(xml).xpath('//xmlns:url').select { |entry| entry.at_xpath('xmlns:loc').text.include?('/catalog/') }
   end
 
   it 'writes each metadata modification date to the corresponding catalog URL' do
-    entries = catalog_entries.to_h { |entry| [entry.elements['loc'].text, entry.elements['lastmod']&.text] }
+    entries = catalog_entries.to_h { |entry| [entry.at_xpath('xmlns:loc').text, entry.at_xpath('xmlns:lastmod')&.text] }
 
     expect(entries["#{base_url}/catalog/stanford-cf150bq6175"]).to eq('2024-06-13T04:51:22Z')
     expect(entries["#{base_url}/catalog/berkeley-s7z97w"]).to eq('2018-03-26T23:34:35.206Z')
@@ -57,10 +57,10 @@ RSpec.describe 'Catalog sitemap' do
     let(:modified_field) { 'custom_modified_dt' }
 
     it 'requests the configured field and uses its date for lastmod' do
-      entries = catalog_entries.index_by { |entry| entry.elements['loc'].text }
+      entries = catalog_entries.index_by { |entry| entry.at_xpath('xmlns:loc').text }
 
-      expect(entries.fetch("#{base_url}/catalog/stanford-cf150bq6175").elements['lastmod'].text).to eq('2024-06-13T04:51:22Z')
-      expect(entries.fetch("#{base_url}/catalog/berkeley-s7z97w").elements['lastmod'].text).to eq('2018-03-26T23:34:35.206Z')
+      expect(entries.fetch("#{base_url}/catalog/stanford-cf150bq6175").at_xpath('xmlns:lastmod').text).to eq('2024-06-13T04:51:22Z')
+      expect(entries.fetch("#{base_url}/catalog/berkeley-s7z97w").at_xpath('xmlns:lastmod').text).to eq('2018-03-26T23:34:35.206Z')
     end
   end
 
@@ -68,7 +68,7 @@ RSpec.describe 'Catalog sitemap' do
     let(:id_field) { 'custom_id_s' }
 
     it 'requests and sorts by the configured field and uses its value for catalog URLs' do
-      entries = catalog_entries.map { |entry| entry.elements['loc'].text }
+      entries = catalog_entries.map { |entry| entry.at_xpath('xmlns:loc').text }
 
       expected = [
         "#{base_url}/catalog/berkeley-s7z97w",
@@ -81,10 +81,10 @@ RSpec.describe 'Catalog sitemap' do
   end
 
   it 'keeps records without modification dates in the sitemap without inventing lastmod values' do
-    entries = catalog_entries.index_by { |entry| entry.elements['loc'].text }
+    entries = catalog_entries.index_by { |entry| entry.at_xpath('xmlns:loc').text }
 
-    expect(entries.fetch("#{base_url}/catalog/missing-modification-date").elements['lastmod']&.text).to eq '2026-09-01'
-    expect(entries.fetch("#{base_url}/catalog/blank-modification-date").elements['lastmod']&.text).to eq '2026-09-01'
+    expect(entries.fetch("#{base_url}/catalog/missing-modification-date").at_xpath('xmlns:lastmod')&.text).to eq '2026-09-01'
+    expect(entries.fetch("#{base_url}/catalog/blank-modification-date").at_xpath('xmlns:lastmod')&.text).to eq '2026-09-01'
   end
 
   it 'preserves catalog entries when the sitemap is regenerated' do
@@ -111,8 +111,8 @@ RSpec.describe 'Catalog sitemap' do
     entries = catalog_entries
 
     expect(cursors).to eq(%w[* page-2 page-3 finished])
-    expect(entries.map { |entry| entry.elements['loc'].text }).to eq(documents.map { |document| "#{base_url}/catalog/#{document[id_field]}" })
-    expect(entries.map { |entry| entry.elements['lastmod'].text }.uniq).to eq(['2024-06-13T04:51:22Z'])
+    expect(entries.map { |entry| entry.at_xpath('xmlns:loc').text }).to eq(documents.map { |document| "#{base_url}/catalog/#{document[id_field]}" })
+    expect(entries.map { |entry| entry.at_xpath('xmlns:lastmod').text }.uniq).to eq(['2024-06-13T04:51:22Z'])
   end
 
   it 'stops immediately for an empty index' do
