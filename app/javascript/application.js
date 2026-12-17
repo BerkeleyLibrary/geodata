@@ -7,8 +7,24 @@ import Blacklight from "blacklight"
 import Geoblacklight from "geoblacklight";
 import { application } from "controllers/application"
 import LeafletViewerController from "geoblacklight/controllers/leaflet_viewer_controller";
+import DownloadsController from "geoblacklight/controllers/downloads_controller";
 
 const focusableSelectors = 'a[href], button, input, select, object, embed, summary, [tabindex]';
+
+class AccessibleDownloadsController extends DownloadsController {
+  renderMessage(message) {
+    Object.entries(message).forEach(([, msg]) => {
+      const flash = document.createElement("div");
+      const isStatus = ["success", "info"].includes(msg[0]);
+      flash.className = `alert alert-${msg[0]} alert-dismissible fade show`;
+      flash.setAttribute("role", isStatus ? "status" : "alert");
+      flash.setAttribute("aria-live", isStatus ? "polite" : "assertive");
+      flash.setAttribute("aria-atomic", "true");
+      flash.innerHTML = `${msg[1]}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
+      document.querySelector("div.flash_messages").appendChild(flash);
+    });
+  }
+}
 
 // Custom Leaflet Viewer Controller that adds aria-hidden for accessibility
 class CustomLeafletViewerController extends LeafletViewerController {
@@ -69,6 +85,7 @@ class CustomLeafletViewerController extends LeafletViewerController {
 
 // Register the custom controller after GeoBlacklight loads to override its registration
 application.register("leaflet-viewer", CustomLeafletViewerController);
+application.register("downloads", AccessibleDownloadsController);
 
 document.addEventListener("click", (event) => {
   const button = event.target.closest('button[data-blacklight-modal~="trigger"][data-modal-url]');

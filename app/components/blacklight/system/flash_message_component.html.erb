@@ -1,0 +1,15 @@
+<% live_region_attributes = case @classes
+when 'alert-success', 'alert-info'
+  { role: 'status', aria: { live: 'polite', atomic: 'true' } }
+when 'alert-warning', 'alert-danger'
+  { role: 'alert', aria: { live: 'assertive', atomic: 'true' } }
+else
+  {}
+end %>
+
+<%= content_tag :div, class: "alert alert-dismissible #{@classes}", **live_region_attributes do %>
+  <%= message %>
+  <%= tag.button button_contents, type: 'button', class: 'btn-close',
+                     data: { dismiss: 'alert', bs_dismiss: 'alert' },
+                     aria: { label: 'Close' } %>
+<% end %>
