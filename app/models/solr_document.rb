@@ -20,4 +20,9 @@ class SolrDocument
   # and Blacklight::Document::SemanticFields#to_semantic_values
   # Recommendation: Use field names from Dublin Core
   use_extension(Blacklight::Document::DublinCore)
+  def item_viewer
+    return super unless provider == 'Stanford'
+
+    StanfordItemViewer.new(references)
+  end
 end
