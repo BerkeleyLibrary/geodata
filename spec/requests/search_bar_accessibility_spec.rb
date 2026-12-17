@@ -9,7 +9,7 @@ RSpec.describe 'Search bar accessibility', type: :request do
     search_field = document.at_css('input#q')
     label = document.at_css('label[for="q"]')
 
-    expect(label.text).to eq('search for')
+    expect(label.text).to eq(I18n.t('blacklight.search.form.search.label'))
     expect(label['class']).to include('form-label')
     expect(search_field['aria-label']).to be_nil
   end
