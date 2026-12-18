@@ -41,6 +41,10 @@ main#main-container {
     }
 }
 
+.btn-group.applied-filter.constraint .btn.btn-outline-secondary.remove.rounded-start-0 {
+    margin-left: -1px;
+}
+
 .btn-primary {
     background-color: $link-color;
     color: #ffffff;
