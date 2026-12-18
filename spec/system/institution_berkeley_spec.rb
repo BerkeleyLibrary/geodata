@@ -9,6 +9,17 @@ RSpec.describe 'View Institution Catalog' do
     expect(page).to have_title('UC Berkeley GeoData')
   end
 
+  it 'removes a constraint with the keyboard while keeping the other filters' do
+    visit '/catalog?f%5Bdct_subject_sm%5D%5B%5D=Topography&f%5Bschema_provider_s%5D%5B%5D=University+of+California+Berkeley'
+
+    find_button('Remove constraint Provider: University of California Berkeley').send_keys(:enter)
+
+    expect(page).to have_current_path(/dct_subject_sm/)
+    expect(page).not_to have_current_path(/schema_provider_s/)
+    expect(page).to have_button('Remove constraint Subject: Topography')
+    expect(page).not_to have_button('Remove constraint Provider: University of California Berkeley')
+  end
+
   it 'display UC Berkeley collection link' do
     expect(page).to have_link('University of California Berkeley')
   end

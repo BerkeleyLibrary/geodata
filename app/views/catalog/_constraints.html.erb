@@ -1,0 +1,5 @@
+<%# This file is customized based on https://github.com/projectblacklight/blacklight/blob/v8.13.0/app/views/catalog/_constraints.html.erb%>
+<%= render blacklight_config&.view_config(document_index_view_type)&.constraints_component.new(
+  search_state: search_state,
+  facet_constraint_component_options: { layout: FacetConstraintLayoutComponent }
+) %>
