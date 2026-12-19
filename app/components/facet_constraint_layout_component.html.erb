@@ -1,0 +1,22 @@
+<%# This file is customized based on https://github.com/projectblacklight/blacklight/blob/v8.13.0/app/components/blacklight/constraint_layout_component.html.erb %>
+<div class="btn-group applied-filter constraint <%= @classes %>">
+  <span class="constraint-value btn btn-outline-secondary">
+    <% if @label.present? %>
+      <span class="filter-name"><%= @label %></span>
+    <% end %>
+    <% if @value.present? %>
+      <%= content_tag :span, @value, class: 'filter-value', title: strip_tags(@value) %>
+    <% end %>
+  </span>
+  <% if @remove_path.present? %>
+    <%= form_tag @remove_path, method: :get, class: 'd-flex', data: { turbo: false }, enforce_utf8: false do %>
+      <% remove_query_params.each do |name, value| %>
+        <%= hidden_field_tag name, value, id: nil %>
+      <% end %>
+      <%= button_tag type: 'submit', name: nil, class: 'btn btn-outline-secondary remove rounded-start-0' do %>
+        <%= render Blacklight::Icons::RemoveComponent.new %>
+        <span class="sr-only visually-hidden"><%= remove_aria_label %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
