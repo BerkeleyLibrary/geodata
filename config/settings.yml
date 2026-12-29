@@ -278,7 +278,6 @@ HELP_TEXT:
       - 'iiif_manifest'
       - 'image_map_layer'
       - 'index_map'
-      - 'oembed'
       - 'pmtiles'
       - 'tiled_map_layer'
       - 'tilejson'
